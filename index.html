@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Auto Number Changer</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+        }
+        #number {
+            font-size: 60px;
+            cursor: pointer;
+            color: darkblue;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Click the Number to Start / Stop</h2>
+    <div id="number">1</div>
+
+    <script>
+        var num = 1;
+        var isRunning = true;
+        var interval;
+
+        function startChanging() {
+            interval = setInterval(function () {
+                num++;
+                if (num > 10) {
+                    num = 1;
+                }
+                document.getElementById("number").innerHTML = num;
+            }, 500);
+        }
+
+        startChanging();
+
+        document.getElementById("number").onclick = function () {
+            if (isRunning) {
+                clearInterval(interval);
+                isRunning = false;
+            } else {
+                startChanging();
+                isRunning = true;
+            }
+        };
+    </script>
+
+</body>
+</html>
